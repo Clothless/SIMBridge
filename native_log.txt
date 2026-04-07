@@ -1,0 +1,3 @@
+{"timestamp":"2026-04-01T18:48:18.507334Z","level":"INFO","fields":{"message":"Initializing SIMBridge..."},"target":"simbridge"}
+{"timestamp":"2026-04-01T18:48:18.507384Z","level":"INFO","fields":{"message":"Connecting to PostgreSQL: postgres://simbridge:secret@localhost:5433/simbridge"},"target":"simbridge"}
+{"timestamp":"2026-04-01T18:48:18.518406Z","level":"INFO","fields":{"message":"Server listening on 0.0.0.0:8090"},"target":"simbridge"}

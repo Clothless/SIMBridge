@@ -1,0 +1,171 @@
+   Compiling simbridge v0.1.0 (F:\Dev\SIMBridge)
+warning: unused import: `extract::State`
+ --> src\api\routes\tokens.rs:1:29
+  |
+1 | use axum::{Extension, Json, extract::State};
+  |                             ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `utoipa::OpenApi`
+ --> src\api\routes\tokens.rs:3:5
+  |
+3 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\tokens.rs:4:84
+  |
+4 | use crate::{api::dto::{CreateTokenRequest, CreateTokenResponse, TokenInfoResponse, ErrorResponse}, error::AppError};
+  |                                                                                    ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\sims.rs:4:41
+  |
+4 | use crate::{api::dto::{SimCardResponse, ErrorResponse}, error::AppError};
+  |                                         ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\calls.rs:4:51
+  |
+4 | use crate::{api::dto::{DialRequest, CallResponse, ErrorResponse}, error::AppError};
+  |                                                   ^^^^^^^^^^^^^
+
+warning: unused import: `core::future::IntoFuture`
+ --> src\api\middleware\auth.rs:6:5
+  |
+6 | use core::future::IntoFuture;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tower_http::trace::TraceLayer`
+ --> src\api\middleware\auth.rs:8:5
+  |
+8 | use tower_http::trace::TraceLayer;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src\api\middleware\auth.rs:9:5
+  |
+9 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `body::Body`
+ --> src\api\middleware\admin.rs:2:5
+  |
+2 |     body::Body,
+  |     ^^^^^^^^^^
+
+warning: unused import: `CallLog`
+ --> src\db\queries.rs:1:56
+  |
+1 | use crate::db::models::{ApiToken, SimCard, SmsMessage, CallLog};
+  |                                                        ^^^^^^^
+
+warning: unused import: `Level`
+ --> src\tracing_layer\pg_layer.rs:4:31
+  |
+4 | use tracing::{Id, Subscriber, Level};
+  |                               ^^^^^
+
+warning: unused import: `chrono::Utc`
+ --> src\tracing_layer\pg_layer.rs:7:5
+  |
+7 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+error[E0277]: the trait bound `fn(Extension<Pool<...>>, ...) -> ... {health_check}: Handler<_, _>` is not satisfied
+    --> src\api\mod.rs:43:31
+     |
+  43 |         .route("/health", get(routes::health::health_check));
+     |                           --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_, _>` is not implemented for fn item `fn(Extension<Pool<Postgres>>, Extension<...>) -> ... {health_check}`
+     |                           |
+     |                           required by a bound introduced by this call
+     |
+     = note: Consider using `#[axum::debug_handler]` to improve the error message
+help: the following other types implement trait `Handler<T, S>`
+    --> C:\Users\i.chaibedraa\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\routing\method_routing.rs:1309:1
+     |
+1309 | / impl<S> Handler<(), S> for MethodRouter<S>
+1310 | | where
+1311 | |     S: Clone + 'static,
+     | |_______________________^ `MethodRouter<S>` implements `Handler<(), S>`
+     |
+    ::: C:\Users\i.chaibedraa\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\handler\mod.rs:303:1
+     |
+ 303 | / impl<H, S, T, L> Handler<T, S> for Layered<L, H, T, S>
+ 304 | | where
+ 305 | |     L: Layer<HandlerService<H, T, S>> + Clone + Send + 'static,
+ 306 | |     H: Handler<T, S>,
+...    |
+ 310 | |     T: 'static,
+ 311 | |     S: 'static,
+     | |_______________^ `axum::handler::Layered<L, H, T, S>` implements `Handler<T, S>`
+note: required by a bound in `axum::routing::get`
+    --> C:\Users\i.chaibedraa\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\routing\method_routing.rs:166:16
+     |
+ 166 |             H: Handler<T, S>,
+     |                ^^^^^^^^^^^^^ required by this bound in `get`
+...
+ 439 | top_level_handler_fn!(get, GET);
+     | -------------------------------
+     | |                     |
+     | |                     required by a bound in this function
+     | in this macro invocation
+     = note: the full name for the type has been written to 'F:\Dev\SIMBridge\target\release\deps\simbridge.long-type-3268150644104855691.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+     = note: this error originates in the macro `top_level_handler_fn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `ModemManager: Clone` is not satisfied
+   --> src\api\mod.rs:51:10
+    |
+ 51 |         .layer(Extension(modem_manager))
+    |          ^^^^^ the trait `Clone` is not implemented for `ModemManager`
+    |
+help: the trait `tower_layer::Layer<S>` is implemented for `Extension<T>`
+   --> C:\Users\i.chaibedraa\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\extension.rs:121:1
+    |
+121 | / impl<S, T> tower_layer::Layer<S> for Extension<T>
+122 | | where
+123 | |     T: Clone + Send + Sync + 'static,
+    | |_____________________________________^
+    = note: required for `Extension<ModemManager>` to implement `tower_layer::Layer<Route>`
+help: consider annotating `ModemManager` with `#[derive(Clone)]`
+   --> src\modem\manager.rs:11:1
+    |
+ 11 + #[derive(Clone)]
+ 12 | pub struct ModemManager {
+    |
+
+error[E0599]: no method named `clone` found for struct `ModemManager` in the current scope
+  --> src\main.rs:46:23
+   |
+46 |         modem_manager.clone(),
+   |                       ^^^^^ method not found in `ModemManager`
+   |
+  ::: src\modem\manager.rs:11:1
+   |
+11 | pub struct ModemManager {
+   | ----------------------- method `clone` not found for this struct
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+warning: unused variable: `span_id`
+   --> src\tracing_layer\pg_layer.rs:112:40
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                        ^^^^^^^ help: try ignoring the field: `span_id: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `fields`
+   --> src\tracing_layer\pg_layer.rs:112:49
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                                 ^^^^^^ help: try ignoring the field: `fields: _`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+warning: `simbridge` (bin "simbridge") generated 14 warnings
+error: could not compile `simbridge` (bin "simbridge") due to 3 previous errors; 14 warnings emitted

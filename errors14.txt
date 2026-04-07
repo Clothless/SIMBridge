@@ -1,0 +1,86 @@
+    Checking simbridge v0.1.0 (F:\Dev\SIMBridge)
+error[E0433]: failed to resolve: could not find `ModemEvent` in `manager`
+   --> src\sip\server.rs:115:40
+    |
+115 |                 crate::modem::manager::ModemEvent::Disconnected { iccid } => {
+    |                                        ^^^^^^^^^^ could not find `ModemEvent` in `manager`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `broadcast`
+  --> src\modem\manager.rs:33:23
+   |
+33 |         let (tx, _) = broadcast::channel(100);
+   |                       ^^^^^^^^^ use of unresolved module or unlinked crate `broadcast`
+   |
+   = help: if you wanted to use a crate named `broadcast`, use `cargo add broadcast` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+ 1 + use tokio::sync::broadcast;
+   |
+
+error[E0425]: cannot find value `ack_cseq` in this scope
+   --> src\sip\server.rs:416:85
+    |
+416 | ...                   let mut ack_cseq_header = rsip::headers::CSeq::try_from(ack_cseq).unwrap();
+    |                                                                               ^^^^^^^^ not found in this scope
+
+error[E0609]: no field `broadcast_tx` on type `ModemManager`
+   --> src\modem\manager.rs:590:55
+    |
+590 | ...                   let _ = manager_clone.broadcast_tx.send(ModemEvent::Disconnected { iccid: iccid.clone() });
+    |                                             ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `inner`, `db_pool`, `port_glob`, `sip_registrar`
+
+error[E0609]: no field `broadcast_tx` on type `&ModemManager`
+   --> src\sip\server.rs:106:19
+    |
+106 |                 m.broadcast_tx.subscribe()
+    |                   ^^^^^^^^^^^^ unknown field
+    |
+    = note: available field is: `sip_registrar`
+
+error[E0599]: no function or associated item named `default` found for struct `rsip::Request` in the current scope
+   --> src\sip\server.rs:402:58
+    |
+402 | ...                   let mut ack = rsip::Request::default();
+    |                                                    ^^^^^^^ function or associated item not found in `rsip::Request`
+
+error[E0599]: no method named `into_typed` found for struct `rsip::headers::To` in the current scope
+   --> src\sip\server.rs:406:53
+    |
+406 | ...                   let to_uri = to.clone().into_typed().unwrap().uri;
+    |                                               ^^^^^^^^^^
+    |
+   ::: C:\Users\i.chaibedraa\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rsip-0.4.0\src\headers\untyped\mod.rs:132:8
+    |
+132 |     fn into_typed(self) -> Result<Self::Typed, crate::Error> {
+    |        ---------- the method is available for `rsip::headers::To` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `ToTypedHeader` which provides `into_typed` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use rsip::headers::ToTypedHeader;
+    |
+help: there is a method `typed` with a similar name
+    |
+406 -                             let to_uri = to.clone().into_typed().unwrap().uri;
+406 +                             let to_uri = to.clone().typed().unwrap().uri;
+    |
+
+error[E0560]: struct `ModemManager` has no field named `broadcast_tx`
+  --> src\modem\manager.rs:43:13
+   |
+43 |             broadcast_tx: tx,
+   |             ^^^^^^^^^^^^ `ModemManager` does not have this field
+   |
+   = note: all struct fields are already assigned
+
+error[E0433]: failed to resolve: use of undeclared type `ModemEvent`
+   --> src\modem\manager.rs:590:73
+    |
+590 | ...                   let _ = manager_clone.broadcast_tx.send(ModemEvent::Disconnected { iccid: iccid.clone() });
+    |                                                               ^^^^^^^^^^ use of undeclared type `ModemEvent`
+
+Some errors have detailed explanations: E0425, E0433, E0560, E0599, E0609.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `simbridge` (bin "simbridge") due to 9 previous errors

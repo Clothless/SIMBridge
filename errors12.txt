@@ -1,0 +1,154 @@
+    Checking simbridge v0.1.0 (F:\Dev\SIMBridge)
+warning: unused import: `extract::State`
+ --> src\api\routes\tokens.rs:1:29
+  |
+1 | use axum::{Extension, Json, extract::State};
+  |                             ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `utoipa::OpenApi`
+ --> src\api\routes\tokens.rs:3:5
+  |
+3 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\tokens.rs:4:84
+  |
+4 | use crate::{api::dto::{CreateTokenRequest, CreateTokenResponse, TokenInfoResponse, ErrorResponse}, error::AppError};
+  |                                                                                    ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\sims.rs:4:41
+  |
+4 | use crate::{api::dto::{SimCardResponse, ErrorResponse}, error::AppError};
+  |                                         ^^^^^^^^^^^^^
+
+warning: unused import: `Modem`
+ --> src\api\routes\sms.rs:6:20
+  |
+6 | use crate::modem::{Modem, ModemManager};
+  |                    ^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\calls.rs:5:51
+  |
+5 | use crate::{api::dto::{DialRequest, CallResponse, ErrorResponse}, error::AppError};
+  |                                                   ^^^^^^^^^^^^^
+
+warning: unused import: `serde::Deserialize`
+ --> src\api\routes\calls.rs:7:5
+  |
+7 | use serde::Deserialize;
+  |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `core::future::IntoFuture`
+ --> src\api\middleware\auth.rs:6:5
+  |
+6 | use core::future::IntoFuture;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tower_http::trace::TraceLayer`
+ --> src\api\middleware\auth.rs:8:5
+  |
+8 | use tower_http::trace::TraceLayer;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src\api\middleware\auth.rs:9:5
+  |
+9 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `body::Body`
+ --> src\api\middleware\admin.rs:2:5
+  |
+2 |     body::Body,
+  |     ^^^^^^^^^^
+
+warning: unused import: `CallLog`
+ --> src\db\queries.rs:1:56
+  |
+1 | use crate::db::models::{ApiToken, SimCard, SmsMessage, CallLog};
+  |                                                        ^^^^^^^
+
+warning: unused import: `tracing::info`
+ --> src\modem\detector.rs:2:5
+  |
+2 | use tracing::info;
+  |     ^^^^^^^^^^^^^
+
+warning: unused import: `Level`
+ --> src\tracing_layer\pg_layer.rs:4:31
+  |
+4 | use tracing::{Id, Subscriber, Level};
+  |                               ^^^^^
+
+warning: unused import: `chrono::Utc`
+ --> src\tracing_layer\pg_layer.rs:7:5
+  |
+7 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused import: `warn`
+ --> src\sip\server.rs:3:21
+  |
+3 | use tracing::{info, warn, error, debug};
+  |                     ^^^^
+
+warning: unused import: `rsip::headers::To`
+ --> src\sip\server.rs:6:5
+  |
+6 | use rsip::headers::To;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `debug`
+ --> src\sip\audio_bridge.rs:4:28
+  |
+4 | use tracing::{info, error, debug};
+  |                            ^^^^^
+
+warning: unused variable: `e`
+  --> src\modem\manager.rs:94:25
+   |
+94 |                     Err(e) => {}
+   |                         ^ help: if this is intentional, prefix it with an underscore: `_e`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `span_id`
+   --> src\tracing_layer\pg_layer.rs:112:40
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                        ^^^^^^^ help: try ignoring the field: `span_id: _`
+
+warning: unused variable: `fields`
+   --> src\tracing_layer\pg_layer.rs:112:49
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                                 ^^^^^^ help: try ignoring the field: `fields: _`
+
+warning: unused variable: `raw_debug`
+   --> src\sip\server.rs:108:5
+    |
+108 |     raw_debug: &[u8]
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_raw_debug`
+
+warning: unused `Result` that must be used
+   --> src\modem\modem.rs:142:9
+    |
+142 |         self.send_command("AT+CPMS=\"SM\",\"SM\",\"SM\"").await;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: this `Result` may be an `Err` variant, which should be handled
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+142 |         let _ = self.send_command("AT+CPMS=\"SM\",\"SM\",\"SM\"").await;
+    |         +++++++
+
+warning: `simbridge` (bin "simbridge") generated 23 warnings (run `cargo fix --bin "simbridge" -p simbridge` to apply 22 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.33s
+warning: the following packages contain code that will be rejected by a future version of Rust: sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 3`

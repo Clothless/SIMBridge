@@ -1,0 +1,888 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 351B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 762B done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/debian:bullseye-slim
+#3 DONE 0.8s
+
+#4 [internal] load metadata for docker.io/library/rust:1-slim-bullseye
+#4 DONE 0.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 1.59kB done
+#6 DONE 0.1s
+
+#7 [stage-1 1/5] FROM docker.io/library/debian:bullseye-slim@sha256:95a3884fee36b8f33bf32a6bbffa8dffe6cab6089b841cec45fb47c581a2709d
+#7 resolve docker.io/library/debian:bullseye-slim@sha256:95a3884fee36b8f33bf32a6bbffa8dffe6cab6089b841cec45fb47c581a2709d 0.2s done
+#7 DONE 0.2s
+
+#8 [stage-1 2/5] WORKDIR /app
+#8 CACHED
+
+#9 [stage-1 3/5] RUN apt-get update && apt-get install -y libpq5 ca-certificates libudev1 && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [builder 1/7] FROM docker.io/library/rust:1-slim-bullseye@sha256:e78efe513bc53325521567c72af3e486ef7e9f60950459b553759e7d65c55b11
+#10 resolve docker.io/library/rust:1-slim-bullseye@sha256:e78efe513bc53325521567c72af3e486ef7e9f60950459b553759e7d65c55b11 0.1s done
+#10 DONE 0.2s
+
+#11 [builder 2/7] WORKDIR /usr/src/simbridge
+#11 CACHED
+
+#12 [builder 5/7] COPY migrations ./migrations
+#12 CACHED
+
+#13 [builder 3/7] COPY Cargo.toml Cargo.lock ./
+#13 CACHED
+
+#14 [builder 4/7] COPY src ./src
+#14 CACHED
+
+#15 [builder 6/7] RUN apt-get update && apt-get install -y libpq-dev pkg-config libssl-dev libudev-dev
+#15 CACHED
+
+#16 [builder 7/7] RUN cargo build --release
+#16 0.363     Updating crates.io index
+#16 6.444  Downloading crates ...
+#16 6.901   Downloaded cfg-if v1.0.4
+#16 6.969   Downloaded lazy_static v1.5.0
+#16 7.005   Downloaded atomic-waker v1.1.2
+#16 7.012   Downloaded const-random-macro v0.1.16
+#16 7.017   Downloaded block-buffer v0.10.4
+#16 7.029   Downloaded http-body v1.0.1
+#16 7.032   Downloaded crypto-common v0.1.7
+#16 7.057   Downloaded hex v0.4.3
+#16 7.060   Downloaded crc v3.4.0
+#16 7.063   Downloaded crunchy v0.2.4
+#16 7.066   Downloaded httpdate v1.0.3
+#16 7.070   Downloaded form_urlencoded v1.2.2
+#16 7.079   Downloaded const-random v0.1.18
+#16 7.085   Downloaded heck v0.4.1
+#16 7.088   Downloaded futures-sink v0.3.32
+#16 7.091   Downloaded crossbeam-queue v0.3.12
+#16 7.105   Downloaded itoa v1.0.18
+#16 7.113   Downloaded futures-core v0.3.32
+#16 7.123   Downloaded futures-task v0.3.32
+#16 7.129   Downloaded fastrand v2.3.0
+#16 7.136   Downloaded mime v0.3.17
+#16 7.148   Downloaded cpufeatures v0.2.17
+#16 7.151   Downloaded libudev-sys v0.1.4
+#16 7.160   Downloaded crc-catalog v2.4.0
+#16 7.171   Downloaded home v0.5.12
+#16 7.173   Downloaded futures-io v0.3.32
+#16 7.176   Downloaded foreign-types v0.3.2
+#16 7.177   Downloaded equivalent v1.0.2
+#16 7.184   Downloaded event-listener v2.5.3
+#16 7.303   Downloaded idna_adapter v1.2.1
+#16 7.313   Downloaded adler2 v2.0.1
+#16 7.318   Downloaded foreign-types-shared v0.1.1
+#16 7.321   Downloaded fnv v1.0.7
+#16 7.322   Downloaded byteorder v1.5.0
+#16 7.332   Downloaded ipnet v2.12.0
+#16 7.335   Downloaded bitflags v1.3.2
+#16 7.342   Downloaded find-msvc-tools v0.1.9
+#16 7.347   Downloaded md-5 v0.10.6
+#16 7.352   Downloaded potential_utf v0.1.4
+#16 7.354   Downloaded libudev v0.3.0
+#16 7.356   Downloaded json5 v0.4.1
+#16 7.359   Downloaded hyper-tls v0.6.0
+#16 7.365   Downloaded futures-executor v0.3.32
+#16 7.368   Downloaded http-body-util v0.1.3
+#16 7.371   Downloaded hashlink v0.8.4
+#16 7.374   Downloaded matchers v0.2.0
+#16 7.376   Downloaded dotenvy v0.15.7
+#16 7.380   Downloaded subtle v2.6.1
+#16 7.382   Downloaded sync_wrapper v1.0.2
+#16 7.384   Downloaded bitflags v2.11.0
+#16 7.390   Downloaded stable_deref_trait v1.2.1
+#16 7.391   Downloaded ahash v0.8.12
+#16 7.395   Downloaded sqlx-macros-core v0.7.4
+#16 7.398   Downloaded axum-macros v0.4.2
+#16 7.414   Downloaded anyhow v1.0.102
+#16 7.421   Downloaded base64ct v1.8.3
+#16 7.424   Downloaded glob v0.3.3
+#16 7.427   Downloaded hmac v0.12.1
+#16 7.429   Downloaded dlv-list v0.5.2
+#16 7.433   Downloaded hyper-rustls v0.27.7
+#16 7.436   Downloaded generic-array v0.14.7
+#16 7.439   Downloaded crossbeam-utils v0.8.21
+#16 7.444   Downloaded futures-channel v0.3.32
+#16 7.446   Downloaded displaydoc v0.2.5
+#16 7.451   Downloaded httparse v1.10.1
+#16 7.455   Downloaded digest v0.10.7
+#16 7.458   Downloaded errno v0.3.14
+#16 7.461   Downloaded convert_case v0.6.0
+#16 7.463   Downloaded either v1.15.0
+#16 7.465   Downloaded arraydeque v0.5.1
+#16 7.467   Downloaded axum-core v0.4.5
+#16 7.469   Downloaded autocfg v1.5.0
+#16 7.471   Downloaded atoi v2.0.0
+#16 7.473   Downloaded async-trait v0.1.89
+#16 7.482   Downloaded iana-time-zone v0.1.65
+#16 7.501   Downloaded const-oid v0.9.6
+#16 7.504   Downloaded getrandom v0.2.17
+#16 7.643   Downloaded stringprep v0.1.5
+#16 7.653   Downloaded config v0.14.1
+#16 7.668   Downloaded thiserror-impl v1.0.69
+#16 7.670   Downloaded crc32fast v1.5.0
+#16 7.673   Downloaded toml_datetime v0.6.11
+#16 7.675   Downloaded base64 v0.22.1
+#16 7.680   Downloaded bytes v1.11.1
+#16 7.686   Downloaded allocator-api2 v0.2.21
+#16 7.689   Downloaded thiserror v2.0.18
+#16 7.696   Downloaded icu_normalizer v2.1.1
+#16 7.701   Downloaded thiserror v1.0.69
+#16 7.708   Downloaded percent-encoding v2.3.2
+#16 7.710   Downloaded icu_normalizer_data v2.1.1
+#16 7.712   Downloaded synstructure v0.13.2
+#16 7.714   Downloaded openssl-probe v0.2.1
+#16 7.716   Downloaded icu_provider v2.1.1
+#16 7.719   Downloaded icu_properties v2.1.2
+#16 7.721   Downloaded getrandom v0.4.2
+#16 7.725   Downloaded flume v0.11.1
+#16 7.729   Downloaded getrandom v0.3.4
+#16 7.737   Downloaded toml_write v0.1.2
+#16 7.739   Downloaded tower-service v0.3.3
+#16 7.745   Downloaded tower-layer v0.3.3
+#16 7.750   Downloaded tiny-keccak v2.0.2
+#16 7.754   Downloaded thiserror-impl v2.0.18
+#16 7.757   Downloaded tinystr v0.8.2
+#16 7.761   Downloaded thread_local v1.1.9
+#16 7.764   Downloaded rand_chacha v0.3.1
+#16 7.768   Downloaded tempfile v3.27.0
+#16 7.772   Downloaded tokio-native-tls v0.3.1
+#16 7.783   Downloaded tracing-serde v0.2.0
+#16 7.797   Downloaded sqlx-sqlite v0.7.4
+#16 7.803   Downloaded cc v1.2.58
+#16 7.811   Downloaded icu_locale_core v2.1.1
+#16 7.820   Downloaded icu_collections v2.1.1
+#16 7.826   Downloaded flate2 v1.1.9
+#16 7.831   Downloaded proc-macro-error-attr v1.0.4
+#16 7.832   Downloaded der v0.7.10
+#16 7.858   Downloaded pathdiff v0.2.3
+#16 7.861   Downloaded futures-intrusive v0.5.0
+#16 7.909   Downloaded toml v0.8.23
+#16 7.912   Downloaded utf8_iter v1.0.4
+#16 7.914   Downloaded try-lock v0.2.5
+#16 7.916   Downloaded untrusted v0.9.0
+#16 7.918   Downloaded tracing-log v0.2.0
+#16 7.921   Downloaded tokio-stream v0.1.18
+#16 7.932   Downloaded tokio-rustls v0.26.4
+#16 7.936   Downloaded version_check v0.9.5
+#16 7.938   Downloaded utoipa-redoc v2.0.0
+#16 7.940   Downloaded yoke-derive v0.8.1
+#16 7.942   Downloaded want v0.3.1
+#16 7.954   Downloaded unescaper v0.1.8
+#16 7.987   Downloaded indexmap v2.13.0
+#16 7.993   Downloaded hyper-util v0.1.20
+#16 8.001   Downloaded http v1.4.0
+#16 8.011   Downloaded serde_urlencoded v0.7.1
+#16 8.023   Downloaded zerofrom-derive v0.1.6
+#16 8.026   Downloaded zerofrom v0.1.6
+#16 8.034   Downloaded tracing-attributes v0.1.31
+#16 8.063   Downloaded rust-embed-utils v8.11.0
+#16 8.065   Downloaded openssl-macros v0.1.1
+#16 8.074   Downloaded whoami v1.6.1
+#16 8.083   Downloaded ucd-trie v0.1.7
+#16 8.099   Downloaded writeable v0.6.2
+#16 8.106   Downloaded yoke v0.8.1
+#16 8.112   Downloaded sqlx-postgres v0.7.4
+#16 8.120   Downloaded signature v2.2.0
+#16 8.138   Downloaded sha1 v0.10.6
+#16 8.144   Downloaded toml_edit v0.22.27
+#16 8.150   Downloaded zeroize v1.8.2
+#16 8.153   Downloaded same-file v1.0.6
+#16 8.163   Downloaded tracing-core v0.1.36
+#16 8.168   Downloaded scopeguard v1.2.0
+#16 8.184   Downloaded walkdir v2.5.0
+#16 8.187   Downloaded sqlx-macros v0.7.4
+#16 8.189   Downloaded rust-embed-impl v8.11.0
+#16 8.190   Downloaded base64 v0.21.7
+#16 8.230   Downloaded unicode-properties v0.1.4
+#16 8.238   Downloaded utoipa v4.2.3
+#16 8.242   Downloaded tinyvec v1.11.0
+#16 8.247   Downloaded zmij v1.0.21
+#16 8.249   Downloaded zerovec-derive v0.11.2
+#16 8.302   Downloaded hashbrown v0.14.5
+#16 8.308   Downloaded idna v1.1.0
+#16 8.318   Downloaded hashbrown v0.16.1
+#16 8.380   Downloaded icu_properties_data v2.1.2
+#16 8.394   Downloaded iri-string v0.7.12
+#16 8.404   Downloaded serde_spanned v0.6.9
+#16 8.406   Downloaded tower v0.5.3
+#16 8.422   Downloaded uuid v1.23.0
+#16 8.425   Downloaded unicode_categories v0.1.1
+#16 8.439   Downloaded url v2.5.8
+#16 8.453   Downloaded axum v0.7.9
+#16 8.468   Downloaded hkdf v0.12.4
+#16 8.470   Downloaded h2 v0.4.13
+#16 8.477   Downloaded tower-http v0.5.2
+#16 8.487   Downloaded zerotrie v0.2.3
+#16 8.492   Downloaded tower v0.4.13
+#16 8.505   Downloaded zip v0.6.6
+#16 8.510   Downloaded aho-corasick v1.1.4
+#16 8.516   Downloaded hyper v1.9.0
+#16 8.525   Downloaded tokio-util v0.7.18
+#16 8.533   Downloaded lock_api v0.4.14
+#16 8.535   Downloaded ordered-multimap v0.7.3
+#16 8.537   Downloaded unicode-segmentation v1.13.2
+#16 8.541   Downloaded futures-util v0.3.32
+#16 8.563   Downloaded unicode-normalization v0.1.25
+#16 8.593   Downloaded tower-http v0.6.8
+#16 8.608   Downloaded utoipa-gen v4.3.1
+#16 8.614   Downloaded matchit v0.7.3
+#16 8.626   Downloaded zerovec v0.11.5
+#16 8.632   Downloaded chrono v0.4.44
+#16 8.649   Downloaded yaml-rust2 v0.8.1
+#16 8.674   Downloaded tinyvec_macros v0.1.1
+#16 8.680   Downloaded tracing-subscriber v0.3.23
+#16 8.690   Downloaded winnow v0.7.15
+#16 8.702   Downloaded syn v1.0.109
+#16 8.739   Downloaded urlencoding v2.1.3
+#16 8.749   Downloaded vcpkg v0.2.15
+#16 8.797   Downloaded syn v2.0.117
+#16 8.815   Downloaded zerocopy v0.8.48
+#16 8.835   Downloaded nu-ansi-term v0.50.3
+#16 8.839   Downloaded rustversion v1.0.22
+#16 8.883   Downloaded sqlformat v0.2.6
+#16 8.886   Downloaded rust-ini v0.20.0
+#16 8.900   Downloaded slab v0.4.12
+#16 8.911   Downloaded tracing v0.1.44
+#16 8.926   Downloaded quote v1.0.45
+#16 8.957   Downloaded ppv-lite86 v0.2.21
+#16 8.970   Downloaded num-integer v0.1.46
+#16 9.035   Downloaded pin-project-lite v0.2.17
+#16 9.058   Downloaded num-iter v0.1.45
+#16 9.127   Downloaded tokio v1.50.0
+#16 9.172   Downloaded rand_core v0.6.4
+#16 9.173   Downloaded pem-rfc7468 v0.7.0
+#16 9.175   Downloaded proc-macro-error v1.0.4
+#16 9.179   Downloaded pkg-config v0.3.32
+#16 9.181   Downloaded paste v1.0.15
+#16 9.202   Downloaded shlex v1.3.0
+#16 9.258   Downloaded simd-adler32 v0.3.9
+#16 9.276   Downloaded spki v0.7.3
+#16 9.295   Downloaded encoding_rs v0.8.35
+#16 9.322   Downloaded signal-hook-registry v1.4.8
+#16 9.577   Downloaded mime_guess v2.0.5
+#16 9.713   Downloaded native-tls v0.2.18
+#16 9.781   Downloaded tokio-macros v2.6.1
+#16 9.797   Downloaded utoipa-swagger-ui v6.0.0
+#16 9.809   Downloaded unicase v2.9.0
+#16 9.841   Downloaded once_cell v1.21.4
+#16 9.865   Downloaded pkcs1 v0.7.5
+#16 9.874   Downloaded pest_derive v2.8.6
+#16 9.890   Downloaded pkcs8 v0.10.2
+#16 9.897   Downloaded pest_generator v2.8.6
+#16 9.899   Downloaded parking_lot v0.12.5
+#16 9.915   Downloaded parking_lot_core v0.9.12
+#16 9.953   Downloaded spin v0.9.8
+#16 9.971   Downloaded smallvec v1.15.1
+#16 9.979   Downloaded serde_path_to_error v0.1.20
+#16 10.00   Downloaded rustls-pki-types v1.14.0
+#16 10.06   Downloaded log v0.4.29
+#16 10.06   Downloaded litemap v0.8.1
+#16 10.11   Downloaded ron v0.8.1
+#16 10.43   Downloaded sqlx-mysql v0.7.4
+#16 10.44   Downloaded sha2 v0.10.9
+#16 10.45   Downloaded serde_derive v1.0.228
+#16 10.46   Downloaded sharded-slab v0.1.7
+#16 10.47   Downloaded unicode-ident v1.0.24
+#16 10.47   Downloaded unicode-bidi v0.3.18
+#16 10.48   Downloaded pest_meta v2.8.6
+#16 10.48   Downloaded serde_core v1.0.228
+#16 10.49   Downloaded ryu v1.0.23
+#16 10.50   Downloaded proc-macro2 v1.0.106
+#16 10.52   Downloaded num-traits v0.2.19
+#16 10.52   Downloaded openssl-sys v0.9.112
+#16 10.60   Downloaded socket2 v0.6.3
+#16 10.63   Downloaded miniz_oxide v0.8.9
+#16 10.64   Downloaded minimal-lexical v0.2.1
+#16 10.74   Downloaded serialport v4.9.0
+#16 10.75   Downloaded rustls-webpki v0.103.10
+#16 10.76   Downloaded serde v1.0.228
+#16 10.78   Downloaded rsa v0.9.10
+#16 10.80   Downloaded memchr v2.8.0
+#16 10.85   Downloaded typenum v1.19.0
+#16 10.89   Downloaded rand v0.8.5
+#16 10.94   Downloaded nom v7.1.3
+#16 11.01   Downloaded mio v1.2.0
+#16 11.03   Downloaded sqlx-core v0.7.4
+#16 11.11   Downloaded num-bigint-dig v0.8.6
+#16 11.20   Downloaded pest v2.8.6
+#16 11.27   Downloaded libm v0.2.16
+#16 11.28   Downloaded regex v1.12.3
+#16 11.38   Downloaded reqwest v0.12.28
+#16 11.40   Downloaded serde_json v1.0.149
+#16 11.41   Downloaded sqlx v0.7.4
+#16 11.85   Downloaded nix v0.26.4
+#16 11.95   Downloaded openssl v0.10.76
+#16 12.07   Downloaded regex-syntax v0.8.10
+#16 12.24   Downloaded rustls v0.23.37
+#16 12.46   Downloaded rustix v1.1.4
+#16 12.77   Downloaded regex-automata v0.4.14
+#16 13.15   Downloaded libc v0.2.184
+#16 13.26   Downloaded rust-embed v8.11.0
+#16 13.96   Downloaded ring v0.17.14
+#16 15.00   Downloaded linux-raw-sys v0.12.1
+#16 15.71   Downloaded libsqlite3-sys v0.27.0
+#16 16.43    Compiling proc-macro2 v1.0.106
+#16 16.43    Compiling unicode-ident v1.0.24
+#16 16.43    Compiling quote v1.0.45
+#16 16.43    Compiling version_check v0.9.5
+#16 16.43    Compiling serde_core v1.0.228
+#16 16.43    Compiling libc v0.2.184
+#16 16.44    Compiling cfg-if v1.0.4
+#16 16.44    Compiling typenum v1.19.0
+#16 16.44    Compiling once_cell v1.21.4
+#16 16.44    Compiling serde v1.0.228
+#16 16.44    Compiling parking_lot_core v0.9.12
+#16 16.44    Compiling pkg-config v0.3.32
+#16 16.44    Compiling zerocopy v0.8.48
+#16 16.44    Compiling memchr v2.8.0
+#16 16.44    Compiling smallvec v1.15.1
+#16 16.45    Compiling pin-project-lite v0.2.17
+#16 16.45    Compiling shlex v1.3.0
+#16 16.46    Compiling find-msvc-tools v0.1.9
+#16 16.53    Compiling itoa v1.0.18
+#16 16.65    Compiling vcpkg v0.2.15
+#16 16.72    Compiling futures-core v0.3.32
+#16 16.79    Compiling cc v1.2.58
+#16 16.82    Compiling bytes v1.11.1
+#16 16.88    Compiling scopeguard v1.2.0
+#16 16.88    Compiling getrandom v0.3.4
+#16 16.88    Compiling log v0.4.29
+#16 16.91    Compiling tracing-core v0.1.36
+#16 16.93    Compiling generic-array v0.14.7
+#16 16.94    Compiling icu_normalizer_data v2.1.1
+#16 16.94    Compiling zmij v1.0.21
+#16 16.96    Compiling icu_properties_data v2.1.2
+#16 16.99    Compiling lock_api v0.4.14
+#16 16.99    Compiling ahash v0.8.12
+#16 17.14    Compiling serde_json v1.0.149
+#16 17.16    Compiling stable_deref_trait v1.2.1
+#16 17.24    Compiling futures-sink v0.3.32
+#16 17.24    Compiling openssl v0.10.76
+#16 17.26    Compiling equivalent v1.0.2
+#16 17.27    Compiling autocfg v1.5.0
+#16 17.29    Compiling hashbrown v0.16.1
+#16 17.34    Compiling slab v0.4.12
+#16 17.41    Compiling native-tls v0.2.18
+#16 17.43    Compiling subtle v2.6.1
+#16 17.60    Compiling futures-task v0.3.32
+#16 17.61    Compiling crossbeam-utils v0.8.21
+#16 17.69    Compiling futures-io v0.3.32
+#16 17.85    Compiling litemap v0.8.1
+#16 17.87    Compiling writeable v0.6.2
+#16 17.92    Compiling http v1.4.0
+#16 18.01    Compiling futures-util v0.3.32
+#16 18.03    Compiling num-traits v0.2.19
+#16 18.09    Compiling syn v2.0.117
+#16 18.14    Compiling percent-encoding v2.3.2
+#16 18.49    Compiling getrandom v0.4.2
+#16 18.68    Compiling tower-service v0.3.3
+#16 18.79    Compiling thiserror v1.0.69
+#16 18.81    Compiling futures-channel v0.3.32
+#16 18.91    Compiling getrandom v0.2.17
+#16 18.99    Compiling cpufeatures v0.2.17
+#16 18.99    Compiling syn v1.0.109
+#16 19.04    Compiling form_urlencoded v1.2.2
+#16 19.12    Compiling tower-layer v0.3.3
+#16 19.14    Compiling bitflags v2.11.0
+#16 19.16    Compiling paste v1.0.15
+#16 19.23    Compiling httparse v1.10.1
+#16 19.25    Compiling byteorder v1.5.0
+#16 19.31    Compiling foreign-types-shared v0.1.1
+#16 19.32    Compiling allocator-api2 v0.2.21
+#16 19.42    Compiling crunchy v0.2.4
+#16 19.47    Compiling block-buffer v0.10.4
+#16 19.49    Compiling crypto-common v0.1.7
+#16 19.53    Compiling foreign-types v0.3.2
+#16 19.61    Compiling digest v0.10.7
+#16 19.63    Compiling http-body v1.0.1
+#16 19.67    Compiling openssl-sys v0.9.112
+#16 19.67    Compiling aho-corasick v1.1.4
+#16 19.86    Compiling tiny-keccak v2.0.2
+#16 19.88    Compiling regex-syntax v0.8.10
+#16 19.90    Compiling fnv v1.0.7
+#16 19.98    Compiling sha2 v0.10.9
+#16 20.00    Compiling atomic-waker v1.1.2
+#16 20.01    Compiling try-lock v0.2.5
+#16 20.20    Compiling errno v0.3.14
+#16 20.21    Compiling mio v1.2.0
+#16 20.21    Compiling socket2 v0.6.3
+#16 20.48    Compiling signal-hook-registry v1.4.8
+#16 20.52    Compiling want v0.3.1
+#16 20.59    Compiling parking_lot v0.12.5
+#16 20.80    Compiling http-body-util v0.1.3
+#16 21.72    Compiling proc-macro-error-attr v1.0.4
+#16 21.75    Compiling sync_wrapper v1.0.2
+#16 21.89    Compiling httpdate v1.0.3
+#16 21.93    Compiling tinyvec_macros v0.1.1
+#16 22.03    Compiling crc32fast v1.5.0
+#16 22.16    Compiling openssl-probe v0.2.1
+#16 22.32    Compiling indexmap v2.13.0
+#16 22.63    Compiling uuid v1.23.0
+#16 22.75    Compiling utf8_iter v1.0.4
+#16 22.77    Compiling minimal-lexical v0.2.1
+#16 22.82    Compiling tinyvec v1.11.0
+#16 23.25    Compiling nom v7.1.3
+#16 23.26    Compiling rand_core v0.6.4
+#16 23.33    Compiling tokio v1.50.0
+#16 23.48    Compiling proc-macro-error v1.0.4
+#16 23.55    Compiling regex-automata v0.4.14
+#16 23.57    Compiling rustversion v1.0.22
+#16 23.58    Compiling base64 v0.22.1
+#16 23.69    Compiling simd-adler32 v0.3.9
+#16 23.95    Compiling mime v0.3.17
+#16 24.07    Compiling rustix v1.1.4
+#16 24.11    Compiling crc-catalog v2.4.0
+#16 24.13    Compiling adler2 v2.0.1
+#16 24.13    Compiling unicode_categories v0.1.1
+#16 24.26    Compiling ucd-trie v0.1.7
+#16 24.51    Compiling ipnet v2.12.0
+#16 24.56    Compiling iana-time-zone v0.1.65
+#16 24.67    Compiling pest v2.8.6
+#16 24.82    Compiling chrono v0.4.44
+#16 25.01    Compiling miniz_oxide v0.8.9
+#16 25.02    Compiling crc v3.4.0
+#16 25.23    Compiling crossbeam-queue v0.3.12
+#16 25.44    Compiling futures-intrusive v0.5.0
+#16 25.49    Compiling unicode-normalization v0.1.25
+#16 26.14    Compiling const-random-macro v0.1.16
+#16 26.70    Compiling synstructure v0.13.2
+#16 26.76    Compiling ppv-lite86 v0.2.21
+#16 27.10    Compiling sqlformat v0.2.6
+#16 27.27    Compiling hashbrown v0.14.5
+#16 30.50    Compiling rand_chacha v0.3.1
+#16 30.53    Compiling atoi v2.0.0
+#16 30.56    Compiling hmac v0.12.1
+#16 30.62    Compiling linux-raw-sys v0.12.1
+#16 30.65    Compiling event-listener v2.5.3
+#16 30.74    Compiling hex v0.4.3
+#16 30.76    Compiling ryu v1.0.23
+#16 30.79    Compiling unicode-properties v0.1.4
+#16 31.01    Compiling same-file v1.0.6
+#16 31.03    Compiling unicode-bidi v0.3.18
+#16 31.03    Compiling rand v0.8.5
+#16 31.15    Compiling walkdir v2.5.0
+#16 31.18    Compiling hkdf v0.12.4
+#16 31.37    Compiling regex v1.12.3
+#16 31.48    Compiling flate2 v1.1.9
+#16 31.51    Compiling pest_meta v2.8.6
+#16 31.61    Compiling hashlink v0.8.4
+#16 31.64    Compiling const-random v0.1.18
+#16 31.72    Compiling tokio-stream v0.1.18
+#16 31.99    Compiling stringprep v0.1.5
+#16 32.21    Compiling md-5 v0.10.6
+#16 32.36    Compiling libudev-sys v0.1.4
+#16 32.40    Compiling base64 v0.21.7
+#16 32.46    Compiling fastrand v2.3.0
+#16 32.48    Compiling unicode-segmentation v1.13.2
+#16 32.77    Compiling unicase v2.9.0
+#16 32.89    Compiling dotenvy v0.15.7
+#16 32.91    Compiling home v0.5.12
+#16 32.95    Compiling whoami v1.6.1
+#16 32.95    Compiling thiserror v2.0.18
+#16 33.07    Compiling mime_guess v2.0.5
+#16 33.44    Compiling heck v0.4.1
+#16 33.44    Compiling pest_generator v2.8.6
+#16 33.47    Compiling zip v0.6.6
+#16 33.54    Compiling dlv-list v0.5.2
+#16 33.70    Compiling rust-embed-utils v8.11.0
+#16 33.78    Compiling serde_path_to_error v0.1.20
+#16 33.93    Compiling encoding_rs v0.8.35
+#16 33.97    Compiling winnow v0.7.15
+#16 33.99    Compiling toml_write v0.1.2
+#16 34.73    Compiling tempfile v3.27.0
+#16 34.76    Compiling matchit v0.7.3
+#16 34.82    Compiling utoipa-swagger-ui v6.0.0
+#16 34.87    Compiling ordered-multimap v0.7.3
+#16 35.26    Compiling iri-string v0.7.12
+#16 35.27    Compiling arraydeque v0.5.1
+#16 35.48    Compiling bitflags v1.3.2
+#16 35.53    Compiling zeroize v1.8.2
+#16 35.56    Compiling lazy_static v1.5.0
+#16 35.57    Compiling anyhow v1.0.102
+#16 35.83    Compiling rustls-pki-types v1.14.0
+#16 35.85    Compiling zerofrom-derive v0.1.6
+#16 35.86    Compiling yoke-derive v0.8.1
+#16 36.02    Compiling zerovec-derive v0.11.2
+#16 36.06    Compiling displaydoc v0.2.5
+#16 36.10    Compiling serde_derive v1.0.228
+#16 39.61    Compiling tracing-attributes v0.1.31
+#16 39.62    Compiling tokio-macros v2.6.1
+#16 39.99    Compiling openssl-macros v0.1.1
+#16 40.13    Compiling thiserror-impl v1.0.69
+#16 40.22    Compiling async-trait v0.1.89
+#16 40.39    Compiling axum-macros v0.4.2
+#16 40.45    Compiling utoipa-gen v4.3.1
+#16 40.98    Compiling zerofrom v0.1.6
+#16 41.20    Compiling yoke v0.8.1
+#16 41.32    Compiling thiserror-impl v2.0.18
+#16 41.38    Compiling rust-embed-impl v8.11.0
+#16 41.43    Compiling pest_derive v2.8.6
+#16 41.67    Compiling zerovec v0.11.5
+#16 41.95    Compiling zerotrie v0.2.3
+#16 42.58    Compiling yaml-rust2 v0.8.1
+#16 42.68    Compiling rust-embed v8.11.0
+#16 42.83    Compiling tracing v0.1.44
+#16 42.96    Compiling tinystr v0.8.2
+#16 42.99    Compiling potential_utf v0.1.4
+#16 43.37    Compiling icu_collections v2.1.1
+#16 43.50    Compiling icu_locale_core v2.1.1
+#16 43.97    Compiling axum-core v0.4.5
+#16 44.43    Compiling convert_case v0.6.0
+#16 44.47    Compiling sharded-slab v0.1.7
+#16 44.54    Compiling nix v0.26.4
+#16 45.29    Compiling unescaper v0.1.8
+#16 45.31    Compiling rust-ini v0.20.0
+#16 45.35    Compiling libudev v0.3.0
+#16 45.91    Compiling icu_provider v2.1.1
+#16 46.04    Compiling tracing-log v0.2.0
+#16 46.13    Compiling thread_local v1.1.9
+#16 46.16    Compiling pathdiff v0.2.3
+#16 46.22    Compiling nu-ansi-term v0.50.3
+#16 46.58    Compiling icu_properties v2.1.2
+#16 46.75    Compiling icu_normalizer v2.1.1
+#16 47.73    Compiling tower v0.4.13
+#16 48.00    Compiling serde_urlencoded v0.7.1
+#16 48.02    Compiling serde_spanned v0.6.9
+#16 48.13    Compiling either v1.15.0
+#16 48.67    Compiling toml_datetime v0.6.11
+#16 48.69    Compiling tracing-serde v0.2.0
+#16 48.74    Compiling ron v0.8.1
+#16 48.79    Compiling json5 v0.4.1
+#16 48.94    Compiling serialport v4.9.0
+#16 49.04    Compiling tower-http v0.5.2
+#16 49.39    Compiling idna_adapter v1.2.1
+#16 49.57    Compiling idna v1.1.0
+#16 49.59    Compiling toml_edit v0.22.27
+#16 49.61    Compiling glob v0.3.3
+#16 50.68    Compiling url v2.5.8
+#16 51.10    Compiling matchers v0.2.0
+#16 51.35    Compiling tracing-subscriber v0.3.23
+#16 51.61    Compiling utoipa v4.2.3
+#16 51.83    Compiling sqlx-core v0.7.4
+#16 54.54    Compiling toml v0.8.23
+#16 55.36    Compiling tokio-util v0.7.18
+#16 55.50    Compiling tower v0.5.3
+#16 56.72    Compiling h2 v0.4.13
+#16 56.91    Compiling tokio-native-tls v0.3.1
+#16 56.96    Compiling sqlx-postgres v0.7.4
+#16 57.17    Compiling tower-http v0.6.8
+#16 57.35    Compiling config v0.14.1
+#16 61.30    Compiling sqlx-macros-core v0.7.4
+#16 62.44    Compiling sqlx-macros v0.7.4
+#16 62.64    Compiling hyper v1.9.0
+#16 64.03    Compiling hyper-util v0.1.20
+#16 64.46    Compiling sqlx v0.7.4
+#16 65.72    Compiling axum v0.7.9
+#16 65.72    Compiling hyper-tls v0.6.0
+#16 66.01    Compiling reqwest v0.12.28
+#16 69.80    Compiling utoipa-redoc v2.0.0
+#16 70.96    Compiling simbridge v0.1.0 (/usr/src/simbridge)
+#16 71.04 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.04   --> src/api/routes/health.rs:15:27
+#16 71.04    |
+#16 71.04 15 |     let db_status = match sqlx::query!("SELECT 1 as val").fetch_one(&pool).await {
+#16 71.04    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.04    |
+#16 71.04    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.04 
+#16 71.04 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.04   --> src/api/routes/tokens.rs:35:14
+#16 71.04    |
+#16 71.04 35 |       let id = sqlx::query!(
+#16 71.04    |  ______________^
+#16 71.04 36 | |         "INSERT INTO api_tokens (label, token_hash, is_admin, webhook_url) VALUES ($1, $2, $3, $4) RETURNING id",
+#16 71.04 37 | |         payload.label, token_hash, payload.is_admin, payload.webhook_url
+#16 71.04 38 | |     )
+#16 71.04    | |_____^
+#16 71.04    |
+#16 71.04    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.04 
+#16 71.05 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.05   --> src/api/routes/tokens.rs:59:18
+#16 71.05    |
+#16 71.05 59 |       let tokens = sqlx::query_as!(
+#16 71.05    |  __________________^
+#16 71.05 60 | |         TokenInfoResponse,
+#16 71.05 61 | |         "SELECT id, label, is_admin, webhook_url, created_at, last_used_at FROM api_tokens"
+#16 71.05 62 | |     )
+#16 71.05    | |_____^
+#16 71.05    |
+#16 71.05    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.05 
+#16 71.05 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.05   --> src/api/routes/sms.rs:42:23
+#16 71.05    |
+#16 71.05 42 |             let sms = sqlx::query!("SELECT id FROM sim_cards LIMIT 1").fetch_optional(&pool).await?;
+#16 71.05    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.05    |
+#16 71.05    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.05 
+#16 71.06 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.06   --> src/api/routes/sms.rs:88:16
+#16 71.06    |
+#16 71.06 88 |       let recs = sqlx::query!(
+#16 71.06    |  ________________^
+#16 71.06 89 | |         r#"
+#16 71.06 90 | |         SELECT * FROM sms_messages WHERE direction = 'Inbound' 
+#16 71.06 91 | |         AND ($1::uuid IS NULL OR sim_id = $1::uuid)
+#16 71.06 ...  |
+#16 71.06 94 | |         query.sim_id, limit, offset
+#16 71.06 95 | |     )
+#16 71.06    | |_____^
+#16 71.06    |
+#16 71.06    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.06 
+#16 71.06 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.06   --> src/api/routes/calls.rs:29:15
+#16 71.06    |
+#16 71.06 29 |       let log = sqlx::query!(
+#16 71.06    |  _______________^
+#16 71.06 30 | |         "INSERT INTO call_logs (id, sim_id, direction, remote, state) VALUES ($1, $2, 'Outbound', $3, 'Dialing') RETURNING *",
+#16 71.06 31 | |         call_id, payload.sim_id, payload.number
+#16 71.06 32 | |     ).fetch_one(&pool).await?;
+#16 71.06    | |_____^
+#16 71.06    |
+#16 71.06    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.06 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:6:5
+#16 71.10    |
+#16 71.10  6 | /     sqlx::query_as!(
+#16 71.10  7 | |         ApiToken,
+#16 71.10  8 | |         "SELECT * FROM api_tokens WHERE token_hash = $1",
+#16 71.10  9 | |         token_hash
+#16 71.10 10 | |     )
+#16 71.10    | |_____^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:16:5
+#16 71.10    |
+#16 71.10 16 |     sqlx::query_as!(SimCard, "SELECT * FROM sim_cards")
+#16 71.10    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:22:5
+#16 71.10    |
+#16 71.10 22 |     sqlx::query_as!(SimCard, "SELECT * FROM sim_cards WHERE id = $1", id)
+#16 71.10    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:36:5
+#16 71.10    |
+#16 71.10 36 | /     sqlx::query_as!(
+#16 71.10 37 | |         SimCard,
+#16 71.10 38 | |         r#"
+#16 71.10 39 | |         INSERT INTO sim_cards (port, iccid, phone_number, operator, state, signal, last_seen_at)
+#16 71.10 ...  |
+#16 71.10 55 | |         signal
+#16 71.10 56 | |     )
+#16 71.10    | |_____^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:70:5
+#16 71.10    |
+#16 71.10 70 | /     sqlx::query_as!(
+#16 71.10 71 | |         SmsMessage,
+#16 71.10 72 | |         r#"
+#16 71.10 73 | |         INSERT INTO sms_messages (sim_id, direction, remote, body, pdu_raw, status)
+#16 71.10 ...  |
+#16 71.10 82 | |         status
+#16 71.10 83 | |     )
+#16 71.10    | |_____^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/db/queries.rs:89:5
+#16 71.10    |
+#16 71.10 89 |     sqlx::query!("UPDATE api_tokens SET last_used_at = NOW() WHERE id = $1", id)
+#16 71.10    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10   --> src/tracing_layer/pg_layer.rs:84:17
+#16 71.10    |
+#16 71.10 84 | /                 sqlx::query!(
+#16 71.10 85 | |                     r#"
+#16 71.10 86 | |                     INSERT INTO trace_spans (span_id, trace_id, parent_span_id, name, level, target, status)
+#16 71.10 87 | |                     VALUES ($1, $2, $3, $4, $5, $6, 'Started')
+#16 71.10 ...  |
+#16 71.10 90 | |                     span_id, trace_id, parent_span_id, name, level, target
+#16 71.10 91 | |                 ).execute(pool).await
+#16 71.10    | |_________________^
+#16 71.10    |
+#16 71.10    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10    --> src/tracing_layer/pg_layer.rs:94:17
+#16 71.10     |
+#16 71.10  94 | /                 sqlx::query!(
+#16 71.10  95 | |                     r#"
+#16 71.10  96 | |                     UPDATE trace_spans
+#16 71.10  97 | |                     SET ended_at = NOW(), duration_ms = $1, status = $2
+#16 71.10 ...   |
+#16 71.10 100 | |                     duration_ms, status, span_id
+#16 71.10 101 | |                 ).execute(pool).await
+#16 71.10     | |_________________^
+#16 71.10     |
+#16 71.10     = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.10 error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+#16 71.10    --> src/tracing_layer/pg_layer.rs:104:17
+#16 71.10     |
+#16 71.10 104 | /                 sqlx::query!(
+#16 71.10 105 | |                     r#"
+#16 71.10 106 | |                     INSERT INTO trace_events (span_id, trace_id, level, target, message, fields)
+#16 71.10 107 | |                     VALUES ($1, $2, $3, $4, $5, $6)
+#16 71.10 108 | |                     "#,
+#16 71.10 109 | |                     span_id, trace_id, level, target, message, fields as _
+#16 71.10 110 | |                 ).execute(pool).await
+#16 71.10     | |_________________^
+#16 71.10     |
+#16 71.10     = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+#16 71.10 
+#16 71.15 warning: unused import: `extract::State`
+#16 71.15  --> src/api/routes/tokens.rs:1:29
+#16 71.15   |
+#16 71.15 1 | use axum::{Extension, Json, extract::State};
+#16 71.15   |                             ^^^^^^^^^^^^^^
+#16 71.15   |
+#16 71.15   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#16 71.15 
+#16 71.15 warning: unused import: `utoipa::OpenApi`
+#16 71.15  --> src/api/routes/tokens.rs:3:5
+#16 71.15   |
+#16 71.15 3 | use utoipa::OpenApi;
+#16 71.15   |     ^^^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `ErrorResponse`
+#16 71.15  --> src/api/routes/tokens.rs:4:84
+#16 71.15   |
+#16 71.15 4 | use crate::{api::dto::{CreateTokenRequest, CreateTokenResponse, TokenInfoResponse, ErrorResponse}, error::AppError};
+#16 71.15   |                                                                                    ^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `ErrorResponse`
+#16 71.15  --> src/api/routes/sims.rs:4:41
+#16 71.15   |
+#16 71.15 4 | use crate::{api::dto::{SimCardResponse, ErrorResponse}, error::AppError};
+#16 71.15   |                                         ^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `ErrorResponse`
+#16 71.15  --> src/api/routes/calls.rs:4:51
+#16 71.15   |
+#16 71.15 4 | use crate::{api::dto::{DialRequest, CallResponse, ErrorResponse}, error::AppError};
+#16 71.15   |                                                   ^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `core::future::IntoFuture`
+#16 71.15  --> src/api/middleware/auth.rs:6:5
+#16 71.15   |
+#16 71.15 6 | use core::future::IntoFuture;
+#16 71.15   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `tower_http::trace::TraceLayer`
+#16 71.15  --> src/api/middleware/auth.rs:8:5
+#16 71.15   |
+#16 71.15 8 | use tower_http::trace::TraceLayer;
+#16 71.15   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `uuid::Uuid`
+#16 71.15  --> src/api/middleware/auth.rs:9:5
+#16 71.15   |
+#16 71.15 9 | use uuid::Uuid;
+#16 71.15   |     ^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `body::Body`
+#16 71.15  --> src/api/middleware/admin.rs:2:5
+#16 71.15   |
+#16 71.15 2 |     body::Body,
+#16 71.15   |     ^^^^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `CallLog`
+#16 71.15  --> src/db/queries.rs:1:56
+#16 71.15   |
+#16 71.15 1 | use crate::db::models::{ApiToken, SimCard, SmsMessage, CallLog};
+#16 71.15   |                                                        ^^^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `Level`
+#16 71.15  --> src/tracing_layer/pg_layer.rs:4:31
+#16 71.15   |
+#16 71.15 4 | use tracing::{Id, Subscriber, Level};
+#16 71.15   |                               ^^^^^
+#16 71.15 
+#16 71.15 warning: unused import: `chrono::Utc`
+#16 71.15  --> src/tracing_layer/pg_layer.rs:7:5
+#16 71.15   |
+#16 71.15 7 | use chrono::Utc;
+#16 71.15   |     ^^^^^^^^^^^
+#16 71.15 
+#16 71.25 error[E0282]: type annotations needed
+#16 71.25   --> src/api/routes/sms.rs:88:9
+#16 71.25    |
+#16 71.25 88 |     let recs = sqlx::query!(
+#16 71.25    |         ^^^^
+#16 71.25 ...
+#16 71.25 99 |     let responses: Vec<SmsResponse> = recs.into_iter().map(|s| SmsResponse {
+#16 71.25    |                                       ---- type must be known at this point
+#16 71.25    |
+#16 71.25 help: consider giving `recs` an explicit type
+#16 71.25    |
+#16 71.25 88 |     let recs: /* Type */ = sqlx::query!(
+#16 71.25    |             ++++++++++++
+#16 71.25 
+#16 71.67 For more information about this error, try `rustc --explain E0282`.
+#16 71.68 warning: `simbridge` (bin "simbridge") generated 12 warnings
+#16 71.68 error: could not compile `simbridge` (bin "simbridge") due to 16 previous errors; 12 warnings emitted
+#16 ERROR: process "/bin/sh -c cargo build --release" did not complete successfully: exit code: 101
+------
+ > [builder 7/7] RUN cargo build --release:
+71.25    |                                       ---- type must be known at this point
+71.25    |
+71.25 help: consider giving `recs` an explicit type
+71.25    |
+71.25 88 |     let recs: /* Type */ = sqlx::query!(
+71.25    |             ++++++++++++
+71.25 
+71.67 For more information about this error, try `rustc --explain E0282`.
+71.68 warning: `simbridge` (bin "simbridge") generated 12 warnings
+71.68 error: could not compile `simbridge` (bin "simbridge") due to 16 previous errors; 12 warnings emitted
+------
+Dockerfile:13
+
+--------------------
+
+  11 |     # Use sqlx offline mode if migrations are prepared, otherwise just build
+
+  12 |     # Use --locked to ensure reproduceable builds
+
+  13 | >>> RUN cargo build --release
+
+  14 |     
+
+  15 |     FROM debian:bullseye-slim
+
+--------------------
+
+failed to solve: process "/bin/sh -c cargo build --release" did not complete successfully: exit code: 101
+

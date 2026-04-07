@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: simbridge
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: simbridge
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  simbridge:
+    build: .
+    environment:
+      - SIMBRIDGE__DATABASE__URL=postgres://simbridge:secret@postgres:5432/simbridge
+      - SIMBRIDGE__SERVER__BIND=0.0.0.0:8090
+    ports:
+      - "8090:8090"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

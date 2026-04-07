@@ -1,0 +1,176 @@
+    Checking simbridge v0.1.0 (F:\Dev\SIMBridge)
+error[E0432]: unresolved import `rsip::message::Message`
+ --> src\sip\server.rs:4:12
+  |
+4 | use rsip::{message::Message, headers, Method, StatusCode};
+  |            ^^^^^^^^^^^^^^^^ no `Message` in `message`
+  |
+  = help: consider importing one of these variants instead:
+          crate::sip::server::Method::Message
+          axum::extract::path::ErrorKind::Message
+          config::ConfigError::Message
+          rsip::Method::Message
+          tokio::net::windows::named_pipe::PipeMode::Message
+
+error[E0433]: failed to resolve: could not find `Message` in `message`
+  --> src\sip\server.rs:36:38
+   |
+36 |                 match rsip::message::Message::try_from(raw_data) {
+   |                                      ^^^^^^^ could not find `Message` in `message`
+   |
+help: there is an enum variant `axum::extract::path::ErrorKind::Message` and 5 others; try using the variant's enum
+   |
+36 -                 match rsip::message::Message::try_from(raw_data) {
+36 +                 match axum::extract::path::ErrorKind::try_from(raw_data) {
+   |
+36 -                 match rsip::message::Message::try_from(raw_data) {
+36 +                 match config::ConfigError::try_from(raw_data) {
+   |
+36 -                 match rsip::message::Message::try_from(raw_data) {
+36 +                 match crate::sip::server::Method::try_from(raw_data) {
+   |
+36 -                 match rsip::message::Message::try_from(raw_data) {
+36 +                 match rsip::Method::try_from(raw_data) {
+   |
+   = and 1 other candidate
+
+warning: unused import: `extract::State`
+ --> src\api\routes\tokens.rs:1:29
+  |
+1 | use axum::{Extension, Json, extract::State};
+  |                             ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `utoipa::OpenApi`
+ --> src\api\routes\tokens.rs:3:5
+  |
+3 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\tokens.rs:4:84
+  |
+4 | use crate::{api::dto::{CreateTokenRequest, CreateTokenResponse, TokenInfoResponse, ErrorResponse}, error::AppError};
+  |                                                                                    ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\sims.rs:4:41
+  |
+4 | use crate::{api::dto::{SimCardResponse, ErrorResponse}, error::AppError};
+  |                                         ^^^^^^^^^^^^^
+
+warning: unused import: `Modem`
+ --> src\api\routes\sms.rs:6:20
+  |
+6 | use crate::modem::{Modem, ModemManager};
+  |                    ^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\calls.rs:5:51
+  |
+5 | use crate::{api::dto::{DialRequest, CallResponse, ErrorResponse}, error::AppError};
+  |                                                   ^^^^^^^^^^^^^
+
+warning: unused import: `serde::Deserialize`
+ --> src\api\routes\calls.rs:7:5
+  |
+7 | use serde::Deserialize;
+  |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `core::future::IntoFuture`
+ --> src\api\middleware\auth.rs:6:5
+  |
+6 | use core::future::IntoFuture;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tower_http::trace::TraceLayer`
+ --> src\api\middleware\auth.rs:8:5
+  |
+8 | use tower_http::trace::TraceLayer;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src\api\middleware\auth.rs:9:5
+  |
+9 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `body::Body`
+ --> src\api\middleware\admin.rs:2:5
+  |
+2 |     body::Body,
+  |     ^^^^^^^^^^
+
+warning: unused import: `CallLog`
+ --> src\db\queries.rs:1:56
+  |
+1 | use crate::db::models::{ApiToken, SimCard, SmsMessage, CallLog};
+  |                                                        ^^^^^^^
+
+warning: unused import: `tracing::info`
+ --> src\modem\detector.rs:2:5
+  |
+2 | use tracing::info;
+  |     ^^^^^^^^^^^^^
+
+warning: unused import: `Level`
+ --> src\tracing_layer\pg_layer.rs:4:31
+  |
+4 | use tracing::{Id, Subscriber, Level};
+  |                               ^^^^^
+
+warning: unused import: `chrono::Utc`
+ --> src\tracing_layer\pg_layer.rs:7:5
+  |
+7 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused import: `warn`
+ --> src\sip\server.rs:3:21
+  |
+3 | use tracing::{info, warn, error, debug};
+  |                     ^^^^
+
+warning: unused import: `headers`
+ --> src\sip\server.rs:4:30
+  |
+4 | use rsip::{message::Message, headers, Method, StatusCode};
+  |                              ^^^^^^^
+
+error[E0282]: type annotations needed
+  --> src\sip\server.rs:65:35
+   |
+65 |                         let aor = to.uri().to_string();
+   |                                   ^^ cannot infer type
+
+warning: unused variable: `e`
+  --> src\modem\manager.rs:94:25
+   |
+94 |                     Err(e) => {}
+   |                         ^ help: if this is intentional, prefix it with an underscore: `_e`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `existing_port`
+   --> src\modem\manager.rs:210:26
+    |
+210 |             if let Some((existing_port, _)) = duplicate {
+    |                          ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_existing_port`
+
+warning: unused variable: `span_id`
+   --> src\tracing_layer\pg_layer.rs:112:40
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                        ^^^^^^^ help: try ignoring the field: `span_id: _`
+
+warning: unused variable: `fields`
+   --> src\tracing_layer\pg_layer.rs:112:49
+    |
+112 |             TraceCommand::SpanRecord { span_id, fields } => {
+    |                                                 ^^^^^^ help: try ignoring the field: `fields: _`
+
+Some errors have detailed explanations: E0282, E0432, E0433.
+For more information about an error, try `rustc --explain E0282`.
+warning: `simbridge` (bin "simbridge") generated 21 warnings
+error: could not compile `simbridge` (bin "simbridge") due to 3 previous errors; 21 warnings emitted

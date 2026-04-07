@@ -1,0 +1,27 @@
+[server]
+bind = "0.0.0.0:8090"
+
+[database]
+# Points to the Dockerized Postgres on port 5433
+url = "postgres://simbridge:secret@localhost:5433/simbridge"
+max_connections = 10
+
+[modems]
+poll_interval_secs = 5
+sms_poll_interval_secs = 10
+port_glob = "COM*"
+
+[tracing]
+level = "info"
+pg_buffer_size = 1000
+pg_flush_interval_ms = 200
+pg_batch_size = 50
+
+[webhooks]
+timeout_secs = 10
+max_retries = 3
+
+[docs]
+enabled = true
+title = "SIMBridge API"
+version = "1.0.0"

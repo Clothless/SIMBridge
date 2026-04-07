@@ -1,0 +1,20 @@
+    Checking simbridge v0.1.0 (F:\Dev\SIMBridge)
+error: this file contains an unclosed delimiter
+   --> src\modem\manager.rs:574:3
+    |
+ 31 | impl ModemManager {
+    |                   - unclosed delimiter
+...
+106 |     async fn initialize_modem_task(&self, port: String) -> Result<(), AppError> {
+    |                                                                                 - unclosed delimiter
+...
+415 |         for (port, modem) in &inner.modems {
+    |                                            - this delimiter might not be properly closed...
+...
+486 |     }
+    |     - ...as it matches this but it has different indentation
+...
+574 | }
+    |  ^
+
+error: could not compile `simbridge` (bin "simbridge") due to 1 previous error

@@ -1,0 +1,25 @@
+**********************
+PowerShell transcript start
+Start time: 20260401205148
+Username: smartsolution\i.chaibedraa
+RunAs User: smartsolution\i.chaibedraa
+Configuration Name: 
+Machine: GDC-PC-DT-DV-11 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -noexit -command try { . "c:\Users\i.chaibedraa\AppData\Local\Programs\Antigravity\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 7512
+PSVersion: 7.5.4
+PSEdition: Core
+GitCommitId: 7.5.4
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is fresh_log.txt
+
+**********************
+PowerShell transcript end
+End time: 20260401205904
+**********************

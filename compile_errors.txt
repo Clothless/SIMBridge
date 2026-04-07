@@ -1,0 +1,350 @@
+    Checking simbridge v0.1.0 (F:\Dev\SIMBridge)
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\health.rs:17:27
+   |
+17 |     let db_status = match sqlx::query!("SELECT 1 as val").fetch_one(&pool).await {
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\tokens.rs:35:14
+   |
+35 |       let id = sqlx::query!(
+   |  ______________^
+36 | |         "INSERT INTO api_tokens (label, token_hash, is_admin, webhook_url) VALUES ($1, $2, $3, $4) RETURNING id",
+37 | |         payload.label, token_hash, payload.is_admin, payload.webhook_url
+38 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\tokens.rs:59:18
+   |
+59 |       let tokens = sqlx::query_as!(
+   |  __________________^
+60 | |         TokenInfoResponse,
+61 | |         "SELECT id, label, is_admin, webhook_url, created_at, last_used_at FROM api_tokens"
+62 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\sms.rs:42:23
+   |
+42 |             let sms = sqlx::query!("SELECT id FROM sim_cards LIMIT 1").fetch_optional(&pool).await?;
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\sms.rs:88:16
+   |
+88 |       let recs = sqlx::query!(
+   |  ________________^
+89 | |         r#"
+90 | |         SELECT * FROM sms_messages WHERE direction = 'Inbound' 
+91 | |         AND ($1::uuid IS NULL OR sim_id = $1::uuid)
+...  |
+94 | |         query.sim_id, limit, offset
+95 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\api\routes\calls.rs:29:15
+   |
+29 |       let log = sqlx::query!(
+   |  _______________^
+30 | |         "INSERT INTO call_logs (id, sim_id, direction, remote, state) VALUES ($1, $2, 'Outbound', $3, 'Dialing') RETURNING *",
+31 | |         call_id, payload.sim_id, payload.number
+32 | |     ).fetch_one(&pool).await?;
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:6:5
+   |
+ 6 | /     sqlx::query_as!(
+ 7 | |         ApiToken,
+ 8 | |         "SELECT * FROM api_tokens WHERE token_hash = $1",
+ 9 | |         token_hash
+10 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:16:5
+   |
+16 |     sqlx::query_as!(SimCard, "SELECT * FROM sim_cards")
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:22:5
+   |
+22 |     sqlx::query_as!(SimCard, "SELECT * FROM sim_cards WHERE id = $1", id)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:36:5
+   |
+36 | /     sqlx::query_as!(
+37 | |         SimCard,
+38 | |         r#"
+39 | |         INSERT INTO sim_cards (port, iccid, phone_number, operator, state, signal, last_seen_at)
+...  |
+55 | |         signal
+56 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:70:5
+   |
+70 | /     sqlx::query_as!(
+71 | |         SmsMessage,
+72 | |         r#"
+73 | |         INSERT INTO sms_messages (sim_id, direction, remote, body, pdu_raw, status)
+...  |
+82 | |         status
+83 | |     )
+   | |_____^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\db\queries.rs:89:5
+   |
+89 |     sqlx::query!("UPDATE api_tokens SET last_used_at = NOW() WHERE id = $1", id)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+  --> src\tracing_layer\pg_layer.rs:84:17
+   |
+84 | /                 sqlx::query!(
+85 | |                     r#"
+86 | |                     INSERT INTO trace_spans (span_id, trace_id, parent_span_id, name, level, target, status)
+87 | |                     VALUES ($1, $2, $3, $4, $5, $6, 'Started')
+...  |
+90 | |                     span_id, trace_id, parent_span_id, name, level, target
+91 | |                 ).execute(pool).await
+   | |_________________^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+   --> src\tracing_layer\pg_layer.rs:94:17
+    |
+ 94 | /                 sqlx::query!(
+ 95 | |                     r#"
+ 96 | |                     UPDATE trace_spans
+ 97 | |                     SET ended_at = NOW(), duration_ms = $1, status = $2
+...   |
+100 | |                     duration_ms, status, span_id
+101 | |                 ).execute(pool).await
+    | |_________________^
+    |
+    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: password authentication failed for user "simbridge"
+   --> src\tracing_layer\pg_layer.rs:104:17
+    |
+104 | /                 sqlx::query!(
+105 | |                     r#"
+106 | |                     INSERT INTO trace_events (span_id, trace_id, level, target, message, fields)
+107 | |                     VALUES ($1, $2, $3, $4, $5, $6)
+108 | |                     "#,
+109 | |                     span_id, trace_id, level, target, message, fields as _
+110 | |                 ).execute(pool).await
+    | |_________________^
+    |
+    = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused import: `utoipa::OpenApi`
+ --> src\api\routes\health.rs:3:5
+  |
+3 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `uuid::Uuid`
+ --> src\api\routes\health.rs:4:5
+  |
+4 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `extract::State`
+ --> src\api\routes\tokens.rs:1:29
+  |
+1 | use axum::{Extension, Json, extract::State};
+  |                             ^^^^^^^^^^^^^^
+
+warning: unused import: `utoipa::OpenApi`
+ --> src\api\routes\tokens.rs:3:5
+  |
+3 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\tokens.rs:4:84
+  |
+4 | use crate::{api::dto::{CreateTokenRequest, CreateTokenResponse, TokenInfoResponse, ErrorResponse}, error::AppError};
+  |                                                                                    ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\sims.rs:4:41
+  |
+4 | use crate::{api::dto::{SimCardResponse, ErrorResponse}, error::AppError};
+  |                                         ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\sms.rs:5:53
+  |
+5 | use crate::{api::dto::{SendSmsRequest, SmsResponse, ErrorResponse}, error::AppError};
+  |                                                     ^^^^^^^^^^^^^
+
+warning: unused import: `ErrorResponse`
+ --> src\api\routes\calls.rs:4:51
+  |
+4 | use crate::{api::dto::{DialRequest, CallResponse, ErrorResponse}, error::AppError};
+  |                                                   ^^^^^^^^^^^^^
+
+warning: unused import: `core::future::IntoFuture`
+ --> src\api\middleware\auth.rs:6:5
+  |
+6 | use core::future::IntoFuture;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tower_http::trace::TraceLayer`
+ --> src\api\middleware\auth.rs:8:5
+  |
+8 | use tower_http::trace::TraceLayer;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src\api\middleware\auth.rs:9:5
+  |
+9 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `delete`
+ --> src\api\mod.rs:7:26
+  |
+7 |     routing::{get, post, delete},
+  |                          ^^^^^^
+
+warning: unused import: `CallLog`
+ --> src\db\queries.rs:1:56
+  |
+1 | use crate::db::models::{ApiToken, SimCard, SmsMessage, CallLog};
+  |                                                        ^^^^^^^
+
+warning: unused import: `Level`
+ --> src\tracing_layer\pg_layer.rs:4:31
+  |
+4 | use tracing::{Id, Subscriber, Level};
+  |                               ^^^^^
+
+warning: unused import: `chrono::Utc`
+ --> src\tracing_layer\pg_layer.rs:7:5
+  |
+7 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+error[E0282]: type annotations needed
+  --> src\api\routes\sms.rs:88:9
+   |
+88 |     let recs = sqlx::query!(
+   |         ^^^^
+...
+99 |     let responses: Vec<SmsResponse> = recs.into_iter().map(|s| SmsResponse {
+   |                                       ---- type must be known at this point
+   |
+help: consider giving `recs` an explicit type
+   |
+88 |     let recs: /* Type */ = sqlx::query!(
+   |             ++++++++++++
+
+error[E0277]: `?` couldn't convert the error to `AppError`
+  --> src\modem\modem.rs:28:43
+   |
+28 |         port.write_all(command.as_bytes())?;
+   |              -----------------------------^ the trait `From<std::io::Error>` is not implemented for `AppError`
+   |              |
+   |              this can't be annotated with `?` because it has type `Result<_, std::io::Error>`
+   |
+note: `AppError` needs to implement `From<std::io::Error>`
+  --> src\error.rs:10:1
+   |
+10 | pub enum AppError {
+   | ^^^^^^^^^^^^^^^^^
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+help: the following other types implement trait `From<T>`
+  --> src\error.rs:9:10
+   |
+ 9 | #[derive(Error, Debug)]
+   |          ^^^^^
+   |          |
+   |          `AppError` implements `From<anyhow::Error>`
+   |          `AppError` implements `From<serialport::Error>`
+   |          `AppError` implements `From<sqlx::Error>`
+   = note: this error originates in the derive macro `Error` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `?` couldn't convert the error to `AppError`
+  --> src\modem\modem.rs:29:21
+   |
+29 |         port.flush()?;
+   |              -------^ the trait `From<std::io::Error>` is not implemented for `AppError`
+   |              |
+   |              this can't be annotated with `?` because it has type `Result<_, std::io::Error>`
+   |
+note: `AppError` needs to implement `From<std::io::Error>`
+  --> src\error.rs:10:1
+   |
+10 | pub enum AppError {
+   | ^^^^^^^^^^^^^^^^^
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+help: the following other types implement trait `From<T>`
+  --> src\error.rs:9:10
+   |
+ 9 | #[derive(Error, Debug)]
+   |          ^^^^^
+   |          |
+   |          `AppError` implements `From<anyhow::Error>`
+   |          `AppError` implements `From<serialport::Error>`
+   |          `AppError` implements `From<sqlx::Error>`
+   = note: this error originates in the derive macro `Error` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0382]: borrow of partially moved value: `self`
+  --> src\error.rs:46:51
+   |
+42 |             AppError::ValidationError(msg) => (StatusCode::UNPROCESSABLE_ENTITY, msg),
+   |                                       --- value partially moved here
+...
+46 |             tracing::error!("Server error: {:?}", self);
+   |                                                   ^^^^ value borrowed here after partial move
+   |
+   = note: partial move occurs because value has type `std::string::String`, which does not implement the `Copy` trait
+   = note: this error originates in the macro `$crate::__macro_support::format_args` which comes from the expansion of the macro `tracing::error` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: borrow this binding in the pattern to avoid moving the value
+   |
+42 |             AppError::ValidationError(ref msg) => (StatusCode::UNPROCESSABLE_ENTITY, msg),
+   |                                       +++
+
+Some errors have detailed explanations: E0277, E0282, E0382.
+For more information about an error, try `rustc --explain E0277`.
+warning: `simbridge` (bin "simbridge") generated 15 warnings
+error: could not compile `simbridge` (bin "simbridge") due to 19 previous errors; 15 warnings emitted

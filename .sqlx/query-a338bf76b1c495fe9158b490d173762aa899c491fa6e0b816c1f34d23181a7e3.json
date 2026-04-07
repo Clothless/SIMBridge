@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    UPDATE trace_spans\n                    SET ended_at = NOW(), duration_ms = $1, status = $2\n                    WHERE span_id = $3 AND ended_at IS NULL\n                    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a338bf76b1c495fe9158b490d173762aa899c491fa6e0b816c1f34d23181a7e3"
+}
